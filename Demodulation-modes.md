@@ -1,3 +1,4 @@
+### Magnitude calculation with square root
 DEMOD_AM1
 
 E(t) = sqrt(I * I + Q * Q) with arm function --> moving average DC removal --> lowpass IIR 2nd order
@@ -10,6 +11,7 @@ DEMOD_AM3
 
 E(t) = sqrt(I * I + Q * Q) --> highpass IIR 1st order for DC removal --> no lowpass
 
+### Approximate envelope detection (Lyons 2011: page 756)
 DEMOD_AM_AE1
 
 E(n) = |I| + |Q| --> moving average DC removal --> lowpass 2nd order IIR
@@ -22,6 +24,7 @@ DEMOD_AM_AE3
 
 E(n) = |I| + |Q| --> highpass IIR 1st order for DC removal --> NO lowpass
 
+### High speed Vector Magnitude estimation (Lyons 2011: page 651)
 DEMOD_AM_ME1
 
 E(n) = alpha * max [I, Q] + beta * min [I, Q] --> moving average DC removal --> lowpass 2nd order IIR
