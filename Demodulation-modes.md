@@ -1,14 +1,14 @@
 DEMOD_AM1
 
-E(t) = sqrt(I*I + Q*Q) with arm function --> moving average DC removal --> lowpass IIR 2nd order
+E(t) = sqrt(I * I + Q * Q) with arm function --> moving average DC removal --> lowpass IIR 2nd order
 
 DEMOD_AM2
 
-E(t) = sqrtf(I*I + Q*Q) --> highpass IIR 1st order for DC removal --> lowpass IIR 2nd order
+E(t) = sqrtf(I * I + Q * Q) --> highpass IIR 1st order for DC removal --> lowpass IIR 2nd order
 
 DEMOD_AM3
 
-E(t) = sqrt(I*I + Q*Q) --> highpass IIR 1st order for DC removal --> no lowpass
+E(t) = sqrt(I * I + Q * Q) --> highpass IIR 1st order for DC removal --> no lowpass
 
 DEMOD_AM_AE1
 
