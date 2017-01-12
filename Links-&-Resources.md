@@ -7,9 +7,10 @@
 * Bachelor-Thesis by András Retzler explaining his SDR-DSP-library libcsdr: [HERE](http://openwebrx.org/bsc-thesis.pdf)
 * libcsdr library: [HERE](https://github.com/simonyiszk/csdr)
 * mcHF Transceiver Software: [HERE](http://df8oe.github.io/mchf-github/)
-* 
+* Warren Pratt´s awesome wdsp library [HERE](http://svn.tapr.org/repos_sdr_hpsdr/trunk/W5WC/PowerSDR_HPSDR_mRX_PS/Source/wdsp/)
 
 ### Interesting papers
+* Gerald Youngblood (2002/2003): A Software Defined Radio for the Masses. THIS IS A MUST-READ FOR EVERYONE BUILDING THE TEENSY CONVOLUTION SDR (especially part 1 & 4) [HERE](https://sites.google.com/site/thesdrinstitute/A-Software-Defined-Radio-for-the-Masses)
 * Borgerding, M. (2006): Turning Overlap-Save into a Multiband Mixing, Downsampling Filter Bank. - very nice paper on Fast Convolution Technique [HERE](http://www.3db-labs.com/01598092_MultibandFilterbank.pdf)
 * Lyons, R. (2016): Digital Envelope Detection: the Good, the Bad, and the Ugly. [HERE](https://www.dsprelated.com/showarticle/938.php)
 * Lyons, R. (2012): Setting the 3dB Cutoff Frequency of an Exponential Averager. [HERE](https://www.dsprelated.com/showarticle/182.php)
