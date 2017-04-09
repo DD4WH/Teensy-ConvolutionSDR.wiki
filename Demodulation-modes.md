@@ -15,6 +15,7 @@
 * Left channel = L+R signal PLUS L-R signal
 * perform deemphasis on both channels (simple exponential averager with alpha = 50µsec)
 * DONE
+I was very happy to see that this even works with such a "slow" MCU like the Teensy microcontroller at 192ksps sample rate without decimation!
 
 ### AM:  Magnitude calculation with square root
 DEMOD_AM1
