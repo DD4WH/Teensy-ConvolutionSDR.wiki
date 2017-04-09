@@ -7,6 +7,7 @@
 * 2-pole IIR BPF (Q = 1000) at 19kHz to extract the 19kHz pilot tone
 * rectify the 19kHz pilot tone [if(tone < 0) tone = -tone ;-)]
 * 2-pole IIR BPF (Q = 1000) at 38kHz to form the double frequency pilot tone (now at 38kHz)
+* eliminate DC with a one pole high pass filter
 * mix the MPX signal with the 38kHz pilot tone, which should still be in phase with the original audio
 * --> now we have got the L-R signal in baseband!
 * multiply the L-R signal with a "stereo factor" which is a user choosable value for stereo separation of the audio output
