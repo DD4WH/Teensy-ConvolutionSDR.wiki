@@ -91,9 +91,9 @@ E(n) = alpha * max [I, Q] + beta * min [I, Q] --> highpass 1st order DC removal 
 * excellent sound when tuned exactly to carrier
 
 The only two methods for AM demodulation that proved useful in terms of audio fidelity were:
-DEMOD_AM_ME2
-DEMOD_AM2
-All others could not compete and were thus eliminated from the choice of AM demodulators in the Teensy Convolution SDR.
+DEMOD_AM_ME2 and 
+DEMOD_AM2.
+All others could not compete and were thus eliminated from the choice of AM demodulators in the Teensy Convolution SDR. Especially approximate envelope detection was not at all usable for AM audio.
 
 ### Synchronous AM demodulation = SAM
 To be written . . .
