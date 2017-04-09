@@ -1,4 +1,4 @@
-###wideband FM stereo reception 
+### wideband FM stereo reception 
 * use 192ksps sample rate for an incoming bandwidth of 192kHz
 * collect I & Q integer samples from the QSD
 * I & Q convert to float
