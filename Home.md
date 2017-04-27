@@ -2,7 +2,7 @@
 
 Software Defined Radio with the Teensy 3.6, the Teensy Audio board and any IQ-Quadrature Sampling Detector
 
-Please find a detailed description of the hardware and software HERE.
+Please find a detailed description of the hardware and software .
 
 This radio uses the Fast convolution approach to filter and process the radio signals with the floating point microprocessor Teensy 3.6
 
