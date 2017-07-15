@@ -1,50 +1,77 @@
-# Signal flow in brief is as follows:
+# Software flow in brief is as follows:
 
 I & Q data input from the QSD hardware into the LINE input of the Teensy audio board -->
 
 queue 32 blocks of 128 samples of I & Q -->
 
+set clip state flags for codec gain adjustment in codec_gain()
+
 convert int16_t to float32_t -->
 
-Software I & Q amplitude and phase correction -->
+Software I & Q amplitude and phase correction (automatic algorithm by Moseley & Slump 2006 or adjusted by the user) -->
 
-Frequency translation by sampling rate / 4 without multiplication (see Rick Lyons´ book which explains how that works) -->
+Twinpeak identification algorithm
 
-lowpass filter and downsample-by-4 -->
+Calculate Spectrum display values (if in ZoomFFT == 1 mode)
 
-lowpass filter and downsample-by-2 -->
+Frequency translation by + sampling rate / 4 without multiplication (see Rick Lyons´ book which explains how that works) -->
 
-prepare buffers for digital convolution (I use the overlap and discard/save algorithm) -->
+Calculate Spectrum display values (if in ZoomFFT > 1 mode)
 
-1024-point-FFT --> [from now on we are in the frequency domain]
+Display Spectrum display
 
-fill those parts of the FFT buffer with zeros that are of no interest (e.g. upper sideband, when in LSB) -->
+Calculate dBm/S-Meter
 
-complex multiply the FFT buffer with the FFT results of a 513 tap FIR filter that has to be calculated once depending on the bandwidth chosen by the user -->
+Display dBm/S-Meter
+
+lowpass filter and downsample-by-4 --> for highest filter bandwidth (9kHz) this is done at 176ksps sample rate and FIR filter with 28 filter taps
+
+lowpass filter and downsample-by-2 --> for highest filter bandwidth (9kHz) this is done at 176ksps sample rate and FIR filter with 45 filter taps
+
+fill audio samples into FFT buffers for digital convolution (I use the overlap and discard/save algorithm) -->
+
+1024-point-complex-FFT --> [from now on we are in the frequency domain]
+
+Autotune-algorithm, if user wants to autotune to a carrier
+
+complex multiply the FFT buffer with the FFT results of a 513 tap complex FIR filter that has to be calculated once depending on the bandwidth characteristic chosen by the user (freely adjustable as bandpass) -->
+
+delete specific bins, if manual notch filter is activated
 
 1024-point-inverse-FFT & take only the 2nd half of the iFFT output (overlap and discard/save) --> [we are back again in time domain]
 
-Automatic gain control [controls both I & Q] -->
+Automatic gain control [controls both I & Q separately, thus quite time consuming] -->
 
 demodulation algorithm according to the chosen Demodulation mode:
 
 - LSB / USB --> no demodulation necessary, just take the real part of the iFFT output
 - AM: nine different algorithms implemented, take a look at the corresponding page in the wiki
-- SAM: side band selected synchronous AM demodulation, see Whiteley 2011 (wiki) for an explanation
+- SAM: synchronous AM demodulation, see Whiteley 2011 (wiki) for an explanation
+- sideband selection in SAM seems to me obsolete, because with the complex FIR filter bandpass coefficients we do not need it anymore
 -->
 
-upsample-by-2 and lowpass filter -->
+variable leak LMS algorithm (noise reduction or automatic notch filter) from the wdsp library by Warren Pratt
 
-upsample-by-4 and lowpass filter -->
+excellent noise blanker designed by Michael Wild
 
-scaling has to be done after this interpolation by 8 -->
+upsample-by-2 and lowpass filter --> for highest filter bandwidth (9kHz) this is done at 176ksps sample rate and FIR filter with 48 filter taps (no. of taps has to be a multiple of interpolation factor L) 
+
+upsample-by-4 and lowpass filter --> for highest filter bandwidth (9kHz) this is done at 176ksps sample rate and FIR filter with 28 filter taps (no. of taps has to be a multiple of interpolation factor L)
+ 
+scaling has to be done after this interpolation by decimation/interpolation factor 8 -->
 
 take the 32 blocks of audio, convert them from float32_t to int16_t -->
 
 push the 32 blocks x 128 samples into the output queue and listen to the radio ! ;-)
 
-Not listed in the flow are the:
+set codec gain
 
-- spectrum display function
-- Zoom FFT function
-- and all the menus and settings, e.g. sample rate change etc.
+check encoders
+
+check buttons
+
+display real time clock
+
+END OF LOOP
+
+Not listed in the flow are the menus and settings, e.g. sample rate change etc.
