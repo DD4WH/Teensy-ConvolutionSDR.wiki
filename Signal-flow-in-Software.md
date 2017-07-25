@@ -56,7 +56,7 @@ excellent noise blanker designed by Michael Wild
 
 upsample-by-2 and lowpass filter --> for highest filter bandwidth (9kHz) this is done at 176ksps sample rate and FIR filter with 48 filter taps (no. of taps has to be a multiple of interpolation factor L) 
 
-upsample-by-4 and lowpass filter --> for highest filter bandwidth (9kHz) this is done at 176ksps sample rate and FIR filter with 28 filter taps (no. of taps has to be a multiple of interpolation factor L)
+upsample-by-4 and lowpass filter --> for highest filter bandwidth (9kHz) this is done at 176ksps sample rate and FIR filter with 32 filter taps (no. of taps has to be a multiple of interpolation factor L)
  
 scaling has to be done after this interpolation by decimation/interpolation factor 8 -->
 
