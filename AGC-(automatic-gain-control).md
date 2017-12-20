@@ -1,12 +1,11 @@
 ### Text and figures © DD4WH, under GNU GPLv3
 ### WDSP AGC
-We use this AGC by Warren Pratt which is part of the WDSP library. It was implemented for the UHSDR because it has some more features that might potentially be useful in very specific RX situations.
+I use this AGC by Warren Pratt which is part of the WDSP library. It was implemented in the Teensy Convolution SDR because it has some more features that might potentially be useful in very specific RX situations.
 
 QUICK USER GUIDE FOR THE AGC:
 
 1. search for a free frequency --> band noise
-1. use encoder 2 to adjust the AGC threshold ("AGC"), so that the white text "AGC" in the blue AGC indicator box starts to disappear
-1. With button M2 toggle focus of encoder 2 to next box
+1. adjust the AGC threshold ("AGC"), so that the white text "AGC" in the blue AGC indicator box starts to disappear
 1. Adjust AGC mode according to your personal preference and your band situation:
   OFF = AGC off
 
@@ -20,7 +19,8 @@ QUICK USER GUIDE FOR THE AGC:
 
   vLO = very long
 
-the figure is the time constant = AGC WDSP DECAY for the AGC (given in centiseconds = milliseconds*10, that decay time is the time the AGC needs to increase up to maximum sensitivity again: thus 100 means 1 second). This is predefined for the different AGC modes, but can be fine-tuned in the menu --> AGC WDSP DECAY
+Then you can finetune the time constant = AGC WDSP DECAY for the AGC (given in centiseconds = milliseconds*10, that decay time is the time the AGC needs to increase up to maximum sensitivity again: thus 100 means 1 second). 
+
 1. Ready!
 
 The AGC can be very easily and quickly adjusted for any specific receive and noise situation. The WDSP AGC has double AGC detectors (one with short and one with long time constant, thus potentially better for a suppression of short noise impulses) and a hang AGC with adjustable hang time. 
@@ -33,7 +33,7 @@ Phil Harman (VK6APH): A discussion on the Automatic Gain Control (AGC) requireme
 
 This paper is excellent, fun to read, instructive and essential for the full understanding of the functioning and the perfect adjustment for the WDSP AGC.
 
-Because Phil has explained the AGC so well in his paper, I will now restrict myself to the explanation of the menu adjustments of the parameters implemented in the mcHF firmware and assume that the reader is well informed about how these parameters affect the AGC functioning.
+Because Phil has explained the AGC so well in his paper, I will now restrict myself to the explanation of the menu adjustments of the parameters implemented in the Teensy Convolution SDR and assume that the reader is well informed about how these parameters affect the AGC functioning.
 
 ### AGC WDSP switch 
 choose between “Standard AGC” and “WDSP AGC”: please note that the S-Meter in old school style does not work when switched to “WDSP AGC”: the S-Meter is automatically switched to be based on dBm instead.
@@ -48,7 +48,7 @@ this is the most important WDSP AGC parameter. It determines the input signal le
 
 - Set AGC WDSP to FAST (for faster reaction of the AGC indicator box)
 
-- Set mcHF to a frequency without a signal (only band noise)
+- Set Teensy Convolution SDR to a frequency without a signal (only band noise)
 
 - Adjust AGC threshold to the point where the blue AGC box display changes between ON/OFF or a little bit lower
 
