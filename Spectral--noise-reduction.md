@@ -3,13 +3,11 @@
 
 _**NEW (January 17th, 2018): two algorithms implemented: Kim & Ruwisch algorithm (DD4WH) and Romanin et al. (DL2FW) seem to be very promising candidates !!!**_
 
-### Quick start for the first test version of the Spectral Noise reduction in the UHSDR software
-SWITCH ON THE SPECTRAL NOISE REDUCTION WITH THE NORMAL PROCEDURE: BUTTON M2 (DSP BOX)
-All adjustments are in the DEBUG MENU:
+### Quick start for the first test version of the Spectral Noise reduction
 SPECTRAL NOISE REDUCTION
-* you can choose between three different spectral noise reduction algorithms: Release, devel1, devel2
-ADJUSTMENTS FOR RELEASE
-* NR alpha --> this adjusts the intensity of the noise reduction (970 is pretty strong already)
+* you can choose between two different spectral noise reduction algorithms: Kim & Romanin
+ADJUSTMENTS
+* alpha NR --> this adjusts the intensity of the noise reduction (970 is pretty strong already)
 * NR thresh --> this is the threshold, below which a signal is interpreted as noise by the algorithm. Adjust this, so that speech lights the red LED and noise leads to a dark red LED
 * NR VAD type --> the noise reduction has a voice activity detector (VAD) that distinguishes between noise and speech. There are two types in the race for the best VAD (Sohn et al. and Esch & Vary) which can be chosen using this switch
 * NR VAD delay --> when the VAD has detected speech in the last frame and noise in the current frame, wait for a number of frames before switching to noise detection in order to allow silent speech components to come to the end (each frame is about 10ms, so a setting of 6 corresponds to a delay of 60ms for the VAD)
