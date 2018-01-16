@@ -3,65 +3,19 @@
 
 _**NEW (January 17th, 2018): two algorithms implemented: Kim & Ruwisch algorithm (DD4WH) and Romanin et al. (DL2FW) seem to be very promising candidates !!!**_
 
-### Quick start for the first test version of the Spectral Noise reduction
-SPECTRAL NOISE REDUCTION
-* you can choose between two different spectral noise reduction algorithms: Kim & Romanin
-ADJUSTMENTS
-* alpha NR --> this adjusts the intensity of the noise reduction (970 is pretty strong already)
-* NR thresh --> this is the threshold, below which a signal is interpreted as noise by the algorithm. Adjust this, so that speech lights the red LED and noise leads to a dark red LED
-* NR VAD type --> the noise reduction has a voice activity detector (VAD) that distinguishes between noise and speech. There are two types in the race for the best VAD (Sohn et al. and Esch & Vary) which can be chosen using this switch
-* NR VAD delay --> when the VAD has detected speech in the last frame and noise in the current frame, wait for a number of frames before switching to noise detection in order to allow silent speech components to come to the end (each frame is about 10ms, so a setting of 6 corresponds to a delay of 60ms for the VAD)
-* NR beta 850: leave as is ;-)
-
-THIS IS ANOTHER ADJUSTMENT TO HEAL ARTEFACTS OF THE NOISE REDUCTION:
-* SNR gain smooth --> ON: if you hear high sizzling noise artefacts, switch this option to ON
-
-* SNR gain smooth alpha: 250 seems to be a working value
-
-
-ADJUSTMENTS FOR DEVEL2 (noise estimation by MMSE following Gerkmann & Hendriks 2012)
-* alpha = NR setting in DSP box = smoothing constant for SNRprio calculation
-
-in DEBUG menu    
-* tax = smoothing time constant for noise power estimate (in milliseconds) [default: 72ms]
-* tap = smoothing time constant for smoothed speech probability (in milliseconds) [default: 152ms]
-* asnr = active SNR in dB [default 15dB]
-* SNR prio min = minimum value for SNRprio estimator [default 15dB]
-* all other settings are ignored by the devel2 algorithm
-
-Sorry, the algorithm is quite complex now and behaves non-linearly, so I am not able to tell you anything about a "correct" setting. Please try and enjoy!
-
-We would be very happy, if anybody could provide us with prefered settings.
-
-EXPERIMENTAL
-FIRST ATTEMPT FOR AN AUTOMATIC NOTCH FILTER FOR PERSISTENT TONES (HETERODYNES ETC.)
-[not very convincing at the moment, but this is a very first test version]
-* switch autonotch ON with the usual procedure in the DSPbox 
-* Long tone alpha 99990
-* Long tone thresh --> adjust this, so that heterodynes are eliminated, but speech quality does not suffer . . . 
-
-GAIN SPECTRUM DISPLAY
-* Show gains:
-Hk = NR gain that the corresponding frequency bin is multiplied with (64 bins, each is 94Hz wide)
-notch = Notch gain that the corresponding frequency bin is multiplied with (only notch)
-Hk & notch = Hk gain multiplied with notch gain
-
-_**END OF QUICK START FOR TEST VERSION OF UHSDR SPECTRAL NOISE REDUCTION**_
-
 _**Noise reduction**_ is a pretty complex task, I had to learn . . . The most promising algorithms mentioned in the professional noise reduction literature are spectral subtraction and spectral weighting methods (Martin 1994, Kim et al. 2002). There was a longstanding wish to add a really good state-of-the-art noise reduction to the Teensy Convolution SDR. 
 
- 
+The following guidelines were followed: 
+
 1. Use an algorithm in the frequency domain rather than in the time domain. See for example Schmitt et al. (2002).
-1. Use the algorithm by Ephraim & Malah (1984, 1985) or (much better) some modified less CPU-demanding version of that algorithm for the estimation of the noise amplitude in each frequency bin
+1. Use a minimum statistics algorithm OR
+1. Use the algorithm by Ephraim & Malah (1984, 1985)
 1. Use an algorithm that has explicitly been designed for low CPU load AND suppression of the musical tones often associated with Spectral Weighting, e.g. the low CPU load rule by Romanin et al. (2009).
-1. Use a VAD (voice activity detector) to decide which bins/frames should be weighted by the algorithm.
 1. Use relatively small sizes for the FFT-iFFT chain in order to restrict the memory needs, i.e. 256-point FFT/iFFTs.
 1. Use the algorithm in the decimated path, eg. in 12ksps (= 48ksps & decimate-by-4). 
-1. Think hard whether the latency introduced by this implementation is small enough to be negligible even for CW freaks with QSK etc. and potentially new applications like VOX. Is a latency of 21.333ms (256 * 4 / 48000) acceptable??? 
+1. Think hard whether the latency introduced by this implementation is small enough to be negligible even for CW freaks with QSK etc. and potentially new applications like VOX. Is a latency of 10.67ms (256 * 4 / 48000 / 2) acceptable??? 
 
-I will now provide the starting point for a discussion:
-
-Our time domain signal is x(k) which consists of the pure speech signal s(k) and noise n(k)
+For all spectral noise reduction algorithms we can define the pure speech s(k) and noise signals n(k) in the time domain as:
 
 x(k) = s(k) + n(k)  (eq. 1 of Schmitt et al. 2002)
 
@@ -77,8 +31,8 @@ Y(n, bin[i]) = X(n, bin[i]) * H(n, bin[i])  (eq. 3 of Schmitt et al. 2002)
 
 So we need two core elements for the noise reduction:
 
-1. the noise estimator Nest to estimate the noise in each bin
-1. the algorithm/function H to calculate the weight to be applied to each bin
+1. a noise estimator Nest to estimate the noise in each bin
+1. an algorithm/function H to calculate the weight to be applied to each bin
 
 After that the weighting function is multiplied with the bin spectrum X(n, bin[i]) and that is transformed to the time domain again. Ready!
 
@@ -87,7 +41,7 @@ After that the weighting function is multiplied with the bin spectrum X(n, bin[i
 Diagram A: General functioning blocks of the noise reduction (modified from Schmitt et al. 2002). (c) DD4WH, under GNU GPLv3
 
 
-The first implemented spectral noise reduction is a modified version of the algorithm by Kim & Ruwisch (2002) which is called _**spectral weighting and noise estimation by minimum statistics**_:
+The first implemented spectral noise reduction I implented is a modified version of the algorithm by Kim & Ruwisch (2002) which is called _**spectral weighting and noise estimation by minimum statistics**_:
 
 * FFT size is 256 points, overlap is 50% (half-overlapped data buffers), window function is Hann, frame step size is 128 (10.67ms) 
 * fill first half of FFT_buffer with last frame´s audio samples
@@ -117,7 +71,7 @@ This algorithm already gives very acceptable noise suppression results. Clear no
 * frequency averaging constant beta = 0.25
 * noise suppression strength 0.9 to 1.0
  
-**_A second way of doing this is described in the scheme by Romanin et al. (2009) and Schmitt et al. (2002):_**
+**_A second way of doing this is described in the scheme by Romanin et al. (2009) and Schmitt et al. (2002): and was implemented as a joint collaboration with Michael DL2FW_**
 
 We need a fast weighting function Hk (taken from Romanin et al. 2009):
 
