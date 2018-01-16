@@ -1,7 +1,7 @@
-### Noise reduction in the Teensy Convolution SDR 
-### Text and figures © DD4WH, under GNU GPLv3
+### Spectral noise reduction in the Teensy Convolution SDR 
+## Text and figures © DD4WH, under GNU GPLv3
 
-### NEW (January 17th, 2018): two algorithms implemented: Kim & Ruwisch algorithm (DD4WH) and Romanin et al. (DL2FW) seem to be very promising candidates !!! 
+## NEW (January 17th, 2018): two algorithms implemented: Kim & Ruwisch algorithm (DD4WH) and Romanin et al. (DL2FW) seem to be very promising candidates !!! 
 
 ### Quick start for the first test version of the Spectral Noise reduction in the UHSDR software
 SWITCH ON THE SPECTRAL NOISE REDUCTION WITH THE NORMAL PROCEDURE: BUTTON M2 (DSP BOX)
