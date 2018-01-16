@@ -87,18 +87,18 @@ After that the weighting function is multiplied with the bin spectrum X(n, bin[i
 Diagram A: General functioning blocks of the noise reduction (modified from Schmitt et al. 2002). (c) DD4WH, under GNU GPLv3
 
 
-I will now explain a relatively simple algorithm using _**spectral weighting and noise estimation by minimum statistics**_:
+The first implemented spectral noise reduction is a modified version of the algorithm by Kim & Ruwisch (2002) which is called _**spectral weighting and noise estimation by minimum statistics**_:
 
-* FFT size is 256 points, overlap is 50% (half-overlapped data buffers), window function is Hann, frame step size is 128  
+* FFT size is 256 points, overlap is 50% (half-overlapped data buffers), window function is Hann, frame step size is 128 (10.67ms) 
 * fill first half of FFT_buffer with last frame´s audio samples
 * fill second half of FFT buffer with recent frame´s audio samples
 * do windowing on the whole FFT buffer
 * perform FFT 256 points
 * NR_X[bin] --> calculate magnitude for 128 frequency bins (sqrtf(real * real + imag * imag))  
-* NR_E[bin] --> average magnitude over 2 to 6 frames
-* NR_M[bin] --> search bin-wise for the minimum magnitude value in the last 12 to 40 frames 
+* NR_E[bin] --> average magnitude over 3 frames (32ms)
+* NR_M[bin] --> search bin-wise for the minimum magnitude value in the last 15 frames (160ms) 
 * NR_lambda[bin] --> calculate signal-noise-ration NR_T[bin] = NR[X] / NR_M[bin]; if NR_T > NR_PSI (this is an SNR threshold user-definable from 2 to 7) --> NR_lambda[bin] = NR_M[bin] else NR_lambda[bin] = NR_E[bin]
-* gain weight calculation: NR_G[bin] = 1 - (NR_lambda[bin] / NR_X[bin])
+* gain weight calculation: NR_G[bin] = 1 - (NR_lambda[bin] / NR_E[bin])
 * time smoothing (exponential averaging) of gain weights: NR_Gts[t, bin] = alpha * NR_Gts[t-1, bin] + (1 - alpha) * NR_G[t, bin] 
 * frequency smoothing of gain weights: NR_Gfs[bin] = beta * NR_Gts[bin - 1] + (1 - 2 * beta) * NR_Gts[bin] + beta * NR_Gts[bin + 1]
 * apply gain weighting to all the FFT bins in the first half of the FFT buffer, real AND imaginary
@@ -107,16 +107,16 @@ I will now explain a relatively simple algorithm using _**spectral weighting and
 * do overlap-add: take real part of first half of current iFFT result and add to 2nd half of last frames´ iFFT result
 * DONE !
 
-Acceptable preliminary results (clear noise suppression, some minor bubbling sounds, better intelligibility) have been achieved with the following settings:
+This algorithm already gives very acceptable noise suppression results. Clear noise suppression, some minor bubbling sounds, and much better intelligibility has been achieved with the following settings:
 
 * decimation-by-4 --> effective sample rate 12ksps
 * number of frames to average magnitudes: L = 3
-* number of averaged magnitudes values for minimum search: N = 18
-* threshold for noise floor PSI = 2.5
-* time averaging constant alpha = 0.98
+* number of averaged magnitudes values for minimum search: N = 15
+* threshold for noise floor PSI = 7 to 12
+* time averaging constant alpha = 0.9 to 0.95
 * frequency averaging constant beta = 0.25
+* noise suppression strength 0.9 to 1.0
  
-
 **_A second way of doing this is described in the scheme by Romanin et al. (2009) and Schmitt et al. (2002):_**
 
 We need a fast weighting function Hk (taken from Romanin et al. 2009):
