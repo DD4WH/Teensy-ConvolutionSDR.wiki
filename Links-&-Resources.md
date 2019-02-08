@@ -7,7 +7,7 @@
 * Bachelor-Thesis by András Retzler explaining his SDR-DSP-library libcsdr: [HERE](http://openwebrx.org/bsc-thesis.pdf)
 * libcsdr library: [HERE](https://github.com/simonyiszk/csdr)
 * UHSDR Software & WIKI: [HERE](https://github.com/df8oe/UHSDR/wiki)
-* Warren Pratt´s awesome wdsp library [HERE](http://svn.tapr.org/repos_sdr_hpsdr/trunk/W5WC/PowerSDR_HPSDR_mRX_PS/Source/wdsp/)
+* Warren Pratt´s awesome wdsp library [HERE](https://github.com/TAPR/OpenHPSDR-wdsp)
 
 ### Interesting papers
 * Whiteley, M. (2011): CuteSDR Technical Manual. Excellent introduction to SDR DSP with code snippets in C. [HERE](https://sourceforge.net/projects/cutesdr/files/doc/CuteSDR102.pdf/download)
