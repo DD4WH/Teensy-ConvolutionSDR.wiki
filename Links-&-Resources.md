@@ -15,7 +15,7 @@
 * Borgerding, M. (2006): Turning Overlap-Save into a Multiband Mixing, Downsampling Filter Bank. - very nice paper on Fast Convolution Technique [HERE](https://pdfs.semanticscholar.org/9f10/d8c9237f1c383862225dec0d715c6f63961c.pdf)
 * Lyons, R. (2016): Digital Envelope Detection: the Good, the Bad, and the Ugly. [HERE](https://www.dsprelated.com/showarticle/938.php)
 * Lyons, R. (2012): Setting the 3dB Cutoff Frequency of an Exponential Averager. [HERE](https://www.dsprelated.com/showarticle/182.php)
-* Harman, P. (): A discussion on the Automatic Gain Control (AGC) requirements of the SDR1000. [HERE](http://www.flexradio.com/downloads/vk6aph-agc-discussion-powersdr-pdf/)
+* Harman, P. (): A discussion on the Automatic Gain Control (AGC) requirements of the SDR1000. (unfortunately, FlexRadio has taken very nice downloadable pdfs off their website . . .) [HERE](http://www.flexradio.com/downloads/vk6aph-agc-discussion-powersdr-pdf/)
 * Direct Conversion Receiver White paper [HERE](http://www.flexradio.com/downloads/direct-conversion-receiver-white-paper-pdf/)
 
 
