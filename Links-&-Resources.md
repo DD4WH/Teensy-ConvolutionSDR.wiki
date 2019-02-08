@@ -10,7 +10,7 @@
 * Warren Pratt´s awesome wdsp library [HERE](http://svn.tapr.org/repos_sdr_hpsdr/trunk/W5WC/PowerSDR_HPSDR_mRX_PS/Source/wdsp/)
 
 ### Interesting papers
-* Whiteley, M. (2011): CuteSDR Technical Manual. Excellent introduction to SDR DSP with code snippets in C. [HERE](https://cutesdr-se.googlecode.com/files/CuteSDR101.pdf)
+* Whiteley, M. (2011): CuteSDR Technical Manual. Excellent introduction to SDR DSP with code snippets in C. [HERE](https://sourceforge.net/projects/cutesdr/files/doc/CuteSDR102.pdf/download)
 * Youngblood, G. (2002/2003): A Software Defined Radio for the Masses. THIS IS A MUST-READ FOR EVERYONE BUILDING THE TEENSY CONVOLUTION SDR (especially part 2 --> Fast Convolution) [HERE](https://sites.google.com/site/thesdrinstitute/A-Software-Defined-Radio-for-the-Masses)
 * Borgerding, M. (2006): Turning Overlap-Save into a Multiband Mixing, Downsampling Filter Bank. - very nice paper on Fast Convolution Technique [HERE](http://www.3db-labs.com/01598092_MultibandFilterbank.pdf)
 * Lyons, R. (2016): Digital Envelope Detection: the Good, the Bad, and the Ugly. [HERE](https://www.dsprelated.com/showarticle/938.php)
