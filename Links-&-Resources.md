@@ -6,7 +6,7 @@
 ### Software & code
 * Bachelor-Thesis by András Retzler explaining his SDR-DSP-library libcsdr: [HERE](http://openwebrx.org/bsc-thesis.pdf)
 * libcsdr library: [HERE](https://github.com/simonyiszk/csdr)
-* mcHF Transceiver Software: [HERE](http://df8oe.github.io/mchf-github/)
+* UHSDR Software: [HERE](http://df8oe.github.io/mchf-github/)
 * Warren Pratt´s awesome wdsp library [HERE](http://svn.tapr.org/repos_sdr_hpsdr/trunk/W5WC/PowerSDR_HPSDR_mRX_PS/Source/wdsp/)
 
 ### Interesting papers
