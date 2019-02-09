@@ -1,3 +1,5 @@
+### very brief description of the function of the push buttons, encoders and encoder buttons
+
 There are five buttons B1 - B5 and three encoders E1 - E3, each encoder with an additional pushbutton EB1 - EB3
 
 | BUTTON | TEENSY PIN | BUTTON NAME in code | DESCRIPTION | 
