@@ -14,12 +14,12 @@ There are five buttons B1 - B5 and three encoders E1 - E3, each encoder with an 
 
 | ENCODER or BUTTON | TEENSY PIN | BUTTON NAME in code | DESCRIPTION | 
 | --- | --- | --- | --- |
-| E1 | pin 16 & 17 | tune | tune / change frequency |
-| EB1 | pin 38 | button5 | toggle tune step [1Hz, 100Hz, 500Hz, 5kHz/9kHz] |
-| E2 | pin 1 & 2 | filter | filter bandwidth |
-| EB2 | pin 0 | button6 | SNAP carrier function OR menu1 toggle button |
-| E3 | pin 4 & 5 | encoder3 | Volume / other settings from Menu2 |
-| EB3 | pin 8 | button8 | menu2 toggle button |
+| E1 = encoder | pin 16 & 17 | tune | tune / change frequency |
+| EB1 = encoder button | pin 38 | button5 | toggle tune step [1Hz, 100Hz, 500Hz, 5kHz/9kHz] |
+| E2 = encoder | pin 1 & 2 | filter | filter bandwidth |
+| EB2 = encoder button | pin 0 | button6 | SNAP carrier function OR menu1 toggle button |
+| E3 = encoder | pin 4 & 5 | encoder3 | Volume / other settings from Menu2 |
+| EB3 = encoder button | pin 8 | button8 | menu2 toggle button |
 
 
 
