@@ -2,9 +2,9 @@ There are five buttons B1 - B5 and three encoders E1 - E3, each encoder with an 
 
 | BUTTON | TEENSY PIN | DESCRIPTION | 
 | --- | --- | --- |
-| B1 | pin 1 |
-| B2 | pin 2 |
-| B3 | pin 3 |
+| B1 | pin 1 | band- |
+| B2 | pin 2 | band+ |
+| B3 | pin 3 | change mode |
 
 
 
