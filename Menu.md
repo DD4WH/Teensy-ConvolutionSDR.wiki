@@ -1,8 +1,8 @@
 There are five buttons B1 - B5 and three encoders E1 - E3, each encoder with an additional pushbutton EB1 - EB3
 
-B1 | pin 1 |
-B2 | pin 2 |
-B3 | pin 3 |
+| B1 | pin 1 |
+| B2 | pin 2 |
+| B3 | pin 3 |
 
 
 
