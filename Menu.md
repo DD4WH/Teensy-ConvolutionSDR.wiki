@@ -1,21 +1,21 @@
 There are five buttons B1 - B5 and three encoders E1 - E3, each encoder with an additional pushbutton EB1 - EB3
 
-| BUTTON | TEENSY PIN | DESCRIPTION | 
-| --- | --- | --- |
-| B1 | pin 1 | band- |
-| B2 | pin 2 | band+ |
-| B3 | pin 3 | change mode |
-| B4 | pin 3 | menu point- |
-| B5 | pin 3 | menu point+ |
+| BUTTON | TEENSY PIN | BUTTON NAME in code | DESCRIPTION | 
+| --- | --- | --- | --- |
+| B1 | pin 1 | button1 | band- |
+| B2 | pin 2 | button2 | band+ |
+| B3 | pin 3 | button3 | change mode |
+| B4 | pin 3 | button4 | menu point- |
+| B5 | pin 3 | button7 | menu point+ |
 
-| ENCODER or BUTTON | TEENSY PIN | DESCRIPTION | 
-| --- | --- | --- |
-| E1 | pin 16 & 17 | tune / change frequency |
-| EB1 | pin 38 | toggle tune step [1Hz, 100Hz, 500Hz, 5kHz/9kHz] |
-| E2 | pin 1 & 2 | filter bandwidth |
-| EB2 | pin 0 | SNAP carrier function OR menu1 toggle button |
-| E3 | pin 4 & 5 | Volume / other settings from Menu2 |
-| EB3 | pin 8 | menu2 toggle button |
+| ENCODER or BUTTON | TEENSY PIN | BUTTON NAME in code | DESCRIPTION | 
+| --- | --- | --- | --- |
+| E1 | pin 16 & 17 | pin 16 & 17 | tune / change frequency |
+| EB1 | pin 38 | pin 38 | toggle tune step [1Hz, 100Hz, 500Hz, 5kHz/9kHz] |
+| E2 | pin 1 & 2 | pin 38 | filter bandwidth |
+| EB2 | pin 0 | pin 38 | SNAP carrier function OR menu1 toggle button |
+| E3 | pin 4 & 5 | pin 38 | Volume / other settings from Menu2 |
+| EB3 | pin 8 | pin 38 | menu2 toggle button |
 
 
 
