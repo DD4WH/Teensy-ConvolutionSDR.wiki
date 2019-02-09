@@ -1,5 +1,7 @@
 ### very brief description of the function of the push buttons, encoders and encoder buttons
 
+There are two menus with different menu points where the use can adjust settings, Menu1 and Menu2. Menu points are displayed in the two boxes at the bottom right of the TFT display. The upper box belongs to Menu1, the box in the middle belongs to Menu2. The lowest box shows the setting of the parameter, either that of the corresponding Menu1 OR Menu2 point. Which one is shown, is indicated by highlighting the menu point with white letters on blue background. Once you use it, it will become clear, I think.
+
 There are five buttons B1 - B5 and three encoders E1 - E3, each encoder with an additional pushbutton EB1 - EB3
 
 | BUTTON | TEENSY PIN | BUTTON NAME in code | DESCRIPTION | 
