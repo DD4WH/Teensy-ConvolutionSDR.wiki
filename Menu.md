@@ -5,6 +5,17 @@ There are five buttons B1 - B5 and three encoders E1 - E3, each encoder with an 
 | B1 | pin 1 | band- |
 | B2 | pin 2 | band+ |
 | B3 | pin 3 | change mode |
+| B4 | pin 3 | menu point- |
+| B5 | pin 3 | menu point+ |
+
+| ENCODER or BUTTON | TEENSY PIN | DESCRIPTION | 
+| --- | --- | --- |
+| E1 | pin 1 | tune / change frequency |
+| EB1 | pin 2 | toggle tune step [1Hz, 100Hz, 500Hz, 5kHz/9kHz] |
+| E2 | pin 3 | filter bandwidth |
+| EB2 | pin 3 | SNAP carrier function OR menu1 toggle button |
+| E3 | pin 3 | Volume / other settings from Menu2 |
+| EB3 | pin 3 | menu2 toggle button |
 
 
 
