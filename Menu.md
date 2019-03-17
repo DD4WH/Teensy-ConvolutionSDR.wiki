@@ -54,4 +54,16 @@ EB3
 * toggles settings from Menu 2, when appropriate (LMS type, type NR, X or E in NR)
 
 
+One question remains:
+
+How can you change between Menu 1 und Menu 2 ?
+
+* turn encoder E2 --> you are in Menu 1 and can choose between menu entries with buttons B4/B5
+
+* turn encoder E3 --> you are in Menu 2 and can choose between menu entries with buttons B4/B5
+
+* turn encoder E2 again --> you are in Menu 2 again . . .
+
+
+
 
