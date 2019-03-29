@@ -2,7 +2,7 @@
 
 I & Q data input from the QSD hardware into the LINE input of the Teensy audio board -->
 
-queue 32 blocks of 128 samples of I & Q -->
+queue 16 blocks of 128 samples of I & Q -->
 
 set clip state flags for codec gain adjustment in codec_gain()
 
@@ -30,11 +30,11 @@ lowpass filter and downsample-by-2 --> for highest filter bandwidth (9kHz) this 
 
 fill audio samples into FFT buffers for digital convolution (I use the overlap and discard/save algorithm) -->
 
-1024-point-complex-FFT --> [from now on we are in the frequency domain]
+512-point-complex-FFT --> [from now on we are in the frequency domain]
 
 Autotune-algorithm, if user wants to autotune to a carrier
 
-complex multiply the FFT buffer with the FFT results of a 513 tap complex FIR filter that has to be calculated once depending on the bandwidth characteristic chosen by the user (freely adjustable as bandpass) -->
+complex multiply the FFT buffer with the FFT results of a 257 tap complex FIR filter that has to be calculated once depending on the bandwidth characteristic chosen by the user (freely adjustable as bandpass) -->
 
 delete specific bins, if manual notch filter is activated
 
@@ -60,9 +60,9 @@ upsample-by-4 and lowpass filter --> for highest filter bandwidth (9kHz) this is
  
 scaling has to be done after this interpolation by decimation/interpolation factor 8 -->
 
-take the 32 blocks of audio, convert them from float32_t to int16_t -->
+take the 16 blocks of audio, convert them from float32_t to int16_t -->
 
-push the 32 blocks x 128 samples into the output queue and listen to the radio ! ;-)
+push the 16 blocks x 128 samples into the output queue and listen to the radio ! ;-)
 
 set codec gain
 
