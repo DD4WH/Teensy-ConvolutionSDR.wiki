@@ -38,7 +38,7 @@ complex multiply the FFT buffer with the FFT results of a 257 tap complex FIR fi
 
 delete specific bins, if manual notch filter is activated
 
-1024-point-inverse-FFT & take only the 2nd half of the iFFT output (overlap and discard/save) --> [we are back again in time domain]
+512-point-inverse-FFT & take only the 2nd half of the iFFT output (overlap and discard/save) --> [we are back again in time domain]
 
 Automatic gain control [controls both I & Q separately, thus quite time consuming] -->
 
@@ -47,10 +47,12 @@ demodulation algorithm according to the chosen Demodulation mode:
 - LSB / USB --> no demodulation necessary, just take the real part of the iFFT output
 - AM: nine different algorithms implemented, take a look at the corresponding page in the wiki
 - SAM: synchronous AM demodulation, see Whiteley 2011 (wiki) for an explanation
-- sideband selection in SAM seems to me obsolete, because with the complex FIR filter bandpass coefficients we do not need it anymore
+- sideband selection in SAM is done by the complex FIR filter bandpass coefficients
 -->
 
-variable leak LMS algorithm (noise reduction or automatic notch filter) from the wdsp library by Warren Pratt
+automatic notch filter with variable leak LMS algorithm from the wdsp library by Warren Pratt
+
+spectral noise reduction (Ephraim-Malah-algorithm, well: kind of ;-))
 
 excellent noise blanker designed by Michael Wild
 
