@@ -1,3 +1,7 @@
+### Books
+* Lyons, R. (2011): Understanding Digital processing [HERE](www.iro.umontreal.ca/~mignotte/IFT3205/Documents/UnderstandingDigitalSignalProcessing.pdf)
+
+
 ### Hardware
 
 
