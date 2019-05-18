@@ -1,5 +1,6 @@
 ### Books
 * Lyons, R. (2011): Understanding Digital processing [HERE](www.iro.umontreal.ca/~mignotte/IFT3205/Documents/UnderstandingDigitalSignalProcessing.pdf)
+* Smith, S.W. (no year): The Scientists and Engineer´s Guide to Digital Signal Processing [HERE](http://dspguide.com/)
 
 
 ### Hardware
@@ -12,6 +13,8 @@
 * libcsdr library: [HERE](https://github.com/simonyiszk/csdr)
 * UHSDR Software & WIKI: [HERE](https://github.com/df8oe/UHSDR/wiki)
 * Warren Pratt´s awesome wdsp library [HERE](https://github.com/TAPR/OpenHPSDR-wdsp)
+* CORDIC FAQ: [HERE](https://dspguru.com/dsp/faqs/cordic/)
+* 
 
 ### Interesting papers
 * Whiteley, M. (2011): CuteSDR Technical Manual. Excellent introduction to SDR DSP with code snippets in C. [HERE](https://sourceforge.net/projects/cutesdr/files/doc/CuteSDR102.pdf/download)
